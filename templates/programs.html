@@ -1,0 +1,125 @@
+<<!DOCTYPE html>
+<html>
+<head>
+ <title>Python Programs | Muhammad Ali</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+  function copyCode(id, btn) {
+    const code = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(code);
+
+    btn.innerText = "Copied ✔";
+    btn.style.background = "#2ecc71";
+
+    setTimeout(() => {
+      btn.innerText = "Copy Code";
+      btn.style.background = "#1e3c72";
+    }, 2000);
+  }
+</script>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Muhammad Ali</h1>
+  <p class="subtitle">BS Artificial Intelligence Student</p>
+
+  <div class="nav">
+    <a href="/">Home</a>
+    <a href="/programs">Python Programs</a>
+  </div>
+
+  <hr>
+
+  <h2>My Python Programs</h2>
+
+  <div class="card">
+    <h3>ATM Machine Program</h3>
+    <p>Simulates ATM operations like withdraw, deposit, and balance check.</p>
+    <a class="btn" href="/code/ATM_Machine.py">View Code</a>
+  </div>
+
+  <div class="card">
+  <h3>Calculator Program</h3>
+  <p>A basic calculator performing arithmetic operations.</p>
+
+  <!-- Calculator Form -->
+  <form method="POST" action="/run-calculator">
+    <input type="number" name="a" required placeholder="First number">
+    <input type="number" name="b" required placeholder="Second number">
+
+    <select name="operation">
+      <option value="add">Add</option>
+      <option value="sub">Subtract</option>
+      <option value="mul">Multiply</option>
+      <option value="div">Divide</option>
+    </select>
+
+    <br><br>
+    <button class="btn" type="submit">Run Calculator</button>
+  </form>
+
+  {% if result is defined %}
+    <p><b>Result:</b> {{ result }}</p>
+  {% endif %}
+
+  <br>
+
+  <!-- Show Code Toggle -->
+  <details>
+    <summary class="btn">Show Python Code</summary>
+
+    <pre><code class="language-python">
+def calculator(a, b, operation):
+    if operation == "add":
+        return a + b
+    elif operation == "sub":
+        return a - b
+    elif operation == "mul":
+        return a * b
+    elif operation == "div":
+        if b == 0:
+            return "Cannot divide by zero"
+        return a / b
+    else:
+        return "Invalid operation"
+    </code></pre>
+  </details>
+</div>
+
+
+  <div class="card">
+    <h3>Even, Odd & Grade Calculator</h3>
+    <p>Checks even/odd numbers and calculates grades.</p>
+    <a class="btn" href="/code/Even_Odd_Grade_Calculator.py">View Code</a>
+  </div>
+
+  <div class="card">
+    <h3>Student Management System</h3>
+    <p>Manages student records efficiently.</p>
+    <a class="btn" href="/code/Student_Management _System.py">View Code</a>
+  </div>
+
+  <div class="card">
+    <h3>Signup & Login System</h3>
+    <p>User authentication system using Python.</p>
+    <a class="btn" href="/code/Signup_and_Login_System.py">View Code</a>
+  </div>
+<footer style="
+  margin-top: 50px;
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+">
+  © 2025 Muhammad Ali | Flask Python Portfolio  
+  <br>
+  Built with ❤️ using Python & Flask
+</footer>
+
+</div>
+
+</body>
+</html>
+
