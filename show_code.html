@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ filename }}</title>
+
+  <!-- Syntax Highlighting -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+  <h2>{{ filename }}</h2>
+
+  <div class="nav">
+    <a href="/programs">← Back to Programs</a>
+  </div>
+
+  <pre><code class="language-python">
+{{ code }}
+  </code></pre>
+
+</div>
+
+</body>
+</html>
